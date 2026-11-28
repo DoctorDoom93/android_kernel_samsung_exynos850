@@ -38,10 +38,10 @@ jobs:
       bakasu_sha: ${{ steps.sync.outputs.bakasu_sha }}
 
     steps:
-      - name: Checkout rooted branch
+      - name: Checkout rooted-bakasu branch
         uses: actions/checkout@v4
         with:
-          ref: rooted
+          ref: rooted-bakasu
           fetch-depth: 0
           submodules: recursive
 
@@ -67,7 +67,7 @@ jobs:
             git commit -m "KernelSU: update BakaSU"
           fi
 
-          git push origin HEAD:rooted
+          git push origin HEAD:rooted-bakasu
 
           echo "commit_sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           echo "bakasu_sha=$(git -C KernelSU rev-parse HEAD)" >> "$GITHUB_OUTPUT"
